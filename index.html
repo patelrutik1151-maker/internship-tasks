@@ -1,39 +1,74 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 6 - Flexbox and Grid</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Student Result Panel</title>
+
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eaf2ff;
+        text-align: center;
+        padding: 40px;
+    }
+
+    h1 {
+        color: #1e3a8a;
+    }
+
+    input {
+        padding: 12px;
+        margin: 8px;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+    }
+
+    button {
+        padding: 12px 20px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1e40af;
+    }
+
+    #resultList {
+        background: white;
+        max-width: 450px;
+        margin: 20px auto;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px #ccc;
+    }
+</style>
+
 </head>
+
 <body>
 
-    <h1>My Responsive Card Layout</h1>
+    <h1>Student Result Panel</h1>
 
-    <div class="container">
+    <div>
+        <input type="text" id="studentName" placeholder="Enter Name">
 
-        <div class="card">
-            <h2>HTML</h2>
-            <p>Learn the structure of websites.</p>
-        </div>
+        <input type="number" id="studentMarks" placeholder="Enter Marks">
 
-        <div class="card">
-            <h2>CSS</h2>
-            <p>Learn website styling and design.</p>
-        </div>
-
-        <div class="card">
-            <h2>JavaScript</h2>
-            <p>Learn website functionality.</p>
-        </div>
-
-        <div class="card">
-            <h2>React</h2>
-            <p>Learn modern frontend development.</p>
-        </div>
-
+        <button id="addBtn">Add Student</button>
     </div>
+
+    <h2>Student Result</h2>
+
+    <div id="resultList"></div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
