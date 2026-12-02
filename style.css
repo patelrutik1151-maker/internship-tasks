@@ -1,5 +1,4 @@
 
-/* Basic Styling */
 * {
     margin: 0;
     padding: 0;
@@ -8,80 +7,120 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f5f9;
+    background: #eef2f7;
     padding: 30px;
 }
 
-/* Heading */
 h1 {
     text-align: center;
-    color: #222;
-    margin-bottom: 30px;
+    color: #243b55;
+    margin-bottom: 25px;
 }
 
-/* Flexbox Layout */
 .container {
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #243b55;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#employeeList {
+    margin-top: 20px;
+}
+
+.employee-card {
+    background: #f8fafc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.employee-card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.employee-card p {
+    margin: 7px 0;
+    color: #333;
+}
+
+.statistics {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
-    gap: 20px;
+    gap: 15px;
+    margin: 20px 0;
     flex-wrap: wrap;
 }
 
-/* Cards */
-.card {
-    background-color: white;
-    width: 230px;
-    padding: 30px 20px;
+.stat-card {
+    flex: 1;
+    min-width: 140px;
+    background: #dbeafe;
+    padding: 18px;
     text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    transition: 0.3s;
+    border-radius: 8px;
 }
 
-.card:hover {
-    transform: translateY(-8px);
+.stat-card h3 {
+    font-size: 15px;
+    color: #1e40af;
+    margin-bottom: 10px;
 }
 
-.card h2 {
-    color: #2563eb;
-    margin-bottom: 15px;
+.stat-card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e3a8a;
 }
 
-.card p {
-    color: #555;
-    line-height: 1.5;
+.employee-card button {
+    background: #dc2626;
+    width: auto;
+    padding: 8px 18px;
+    margin-top: 10px;
 }
 
-/* Responsive Design */
-@media (max-width: 600px) {
-    .container {
-        flex-direction: column;
-    }
-
-    .card {
-        width: 100%;
-        max-width: 350px;
-    }
-}
-
-/* CSS Grid Layout */
-.container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-/* Responsive Grid */
-@media (max-width: 900px) {
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
+.employee-card button:hover {
+    background: #991b1b;
 }

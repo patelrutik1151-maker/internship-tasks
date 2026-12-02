@@ -1,79 +1,136 @@
 
-// Student Name
-let studentName = "Rutik";
+let employees = [];
 
-// Student Marks
-let marks = 75;
+let employeeForm = document.getElementById("employeeForm");
 
-// Student Pass or Fail
-let isPass = true;
+// Form Submit Event
+employeeForm.addEventListener("submit", function(event) {
 
-console.log(studentName);
-console.log(marks);
-console.log(isPass);
+    event.preventDefault();
 
-let students = ["Rutik", "Rahul", "Amit"];
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let department = document.getElementById("department").value;
+    let salary = document.getElementById("salary").value;
 
-for (let i = 0; i < students.length; i++) {
-    console.log(students[i]);
-}
-
-function checkResult(marks) {
-    if (marks >= 40) {
-        return "PASS";
-    } else {
-        return "FAIL";
-    }
-}
-
-
-
-function showStudent(name, marks, result) {
-
-    let studentDiv = document.createElement("div");
-
-    studentDiv.textContent =
-        name + " - Marks: " + marks + " - Result: " + result;
-
-    if (result === "PASS") {
-        studentDiv.style.color = "green";
-    } else {
-        studentDiv.style.color = "red";
-    }
-
-    studentDiv.style.margin = "8px";
-
-    document.getElementById("resultList").appendChild(studentDiv);
-}
-
-
-// Function call
-
-let heading = document.querySelector("h1");
-
-heading.innerHTML = "Welcome to Student Result Panel";
-
-document.getElementById("addBtn").addEventListener("click", function() {
-
-    let name = document.getElementById("studentName").value;
-    let marksInput = document.getElementById("studentMarks").value;
-    let marks = Number(marksInput);
-
-    if (name.trim() === "" || marksInput === "") {
-        alert("Please enter name and marks!");
+    // Validation
+    if (name === "") {
+        alert("Please enter employee name");
         return;
     }
 
-    if (marks < 0 || marks > 100) {
-        alert("Marks must be between 0 and 100!");
+    if (email === "") {
+        alert("Please enter employee email");
         return;
     }
 
-    let result = checkResult(marks);
+    if (department === "") {
+        alert("Please select department");
+        return;
+    }
 
-    showStudent(name, marks, result);
+    if (salary === "" || Number(salary) <= 0) {
+        alert("Salary must be greater than 0");
+        return;
+    }
 
-    document.getElementById("studentName").value = "";
-    document.getElementById("studentMarks").value = "";
+    // Create Employee Object
+    let employee = {
+        name: name,
+        email: email,
+        department: department,
+        salary: Number(salary)
+    };
+
+    // Store Employee
+    employees.push(employee);
+
+    // Update Website
+    displayEmployees();
+    updateStatistics();
+
+    alert("Employee Registered Successfully!");
+
+    employeeForm.reset();
 
 });
+
+
+// Display Employees
+function displayEmployees() {
+
+    let employeeList = document.getElementById("employeeList");
+
+    employeeList.innerHTML = "";
+
+    employees.forEach(function(employee, index) {
+
+        employeeList.innerHTML += `
+            <div class="employee-card">
+
+                <h3>${employee.name}</h3>
+
+                <p>Email: ${employee.email}</p>
+
+                <p>Department: ${employee.department}</p>
+
+                <p>Salary: ₹${employee.salary}</p>
+
+                <button class="delete-btn" data-index="${index}">
+                    Delete
+                </button>
+
+            </div>
+        `;
+
+    });
+
+}
+
+
+// Delete Employee
+document.getElementById("employeeList").addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("delete-btn")) {
+
+        let index = Number(event.target.dataset.index);
+
+        employees.splice(index, 1);
+
+        displayEmployees();
+        updateStatistics();
+
+    }
+
+});
+
+
+// Employee Statistics
+function updateStatistics() {
+
+    let total = employees.length;
+
+    let totalSalary = 0;
+    let highest = 0;
+
+    employees.forEach(function(employee) {
+
+        totalSalary += employee.salary;
+
+        if (employee.salary > highest) {
+            highest = employee.salary;
+        }
+
+    });
+
+    let average = total > 0 ? totalSalary / total : 0;
+
+    document.getElementById("totalEmployees").innerText = total;
+
+    document.getElementById("averageSalary").innerText =
+        "₹" + average.toFixed(2);
+
+    document.getElementById("highestSalary").innerText =
+        "₹" + highest;
+
+}

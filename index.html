@@ -5,70 +5,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Result Panel</title>
 
+    <title>Employee Registration System</title>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #eaf2ff;
-        text-align: center;
-        padding: 40px;
-    }
-
-    h1 {
-        color: #1e3a8a;
-    }
-
-    input {
-        padding: 12px;
-        margin: 8px;
-        border: 1px solid #aaa;
-        border-radius: 6px;
-    }
-
-    button {
-        padding: 12px 20px;
-        background: #2563eb;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #1e40af;
-    }
-
-    #resultList {
-        background: white;
-        max-width: 450px;
-        margin: 20px auto;
-        padding: 15px;
-        border-radius: 10px;
-        box-shadow: 0 3px 10px #ccc;
-    }
-</style>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Student Result Panel</h1>
+    <h1>Employee Registration System</h1>
 
-    <div>
-        <input type="text" id="studentName" placeholder="Enter Name">
+    <!-- Employee Registration Form -->
+    <div class="container">
 
-        <input type="number" id="studentMarks" placeholder="Enter Marks">
+        <h2>Register New Employee</h2>
 
-        <button id="addBtn">Add Student</button>
+        <form id="employeeForm">
+
+            <label>Employee Name:</label>
+            <input type="text" id="name"
+                placeholder="Enter employee name">
+
+            <label>Email:</label>
+            <input type="email" id="email"
+                placeholder="Enter email">
+
+            <label>Department:</label>
+
+            <select id="department">
+                <option value="">Select Department</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Sales">Sales</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+
+            <label>Salary:</label>
+            <input type="number" id="salary"
+                placeholder="Enter salary">
+
+            <button type="submit">
+                Register Employee
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
     </div>
 
-    <h2>Student Result</h2>
 
-    <div id="resultList"></div>
+    <!-- Employee Statistics -->
+    <div class="container">
 
+        <h2>Employee Statistics</h2>
+
+        <div class="statistics">
+
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <p id="totalEmployees">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Salary</h3>
+                <p id="averageSalary">₹0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Highest Salary</h3>
+                <p id="highestSalary">₹0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Employee List -->
+    <div class="container">
+
+        <h2>Employee List</h2>
+
+        <div id="employeeList"></div>
+
+    </div>
+
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
